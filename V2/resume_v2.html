@@ -151,59 +151,29 @@
             </section>
 
             <section id="certificates">
-                <h2>Certificates</h2>
-
+                <h2>Certificates &amp; Language</h2>
                 <article class="experience-item">
                     <div class="experience-info">
-                        <div>
-                            <h3 class="company">
-                                간호사 면허증
-                            </h3>
-
-                            <p class="organization">
-                                보건복지부
-                            </p>
-                        </div>
-
-                        <span class="period">
-                            2026.03.05
-                        </span>
+                        <div><h3 class="company">간호사 면허</h3><p class="organization">보건복지부</p></div>
+                        <span class="period">2026.03.05</span>
                     </div>
                 </article>
-
                 <article class="experience-item">
                     <div class="experience-info">
-                        <div>
-                            <h3 class="company">
-                                BLS
-                            </h3>
-
-                            <p class="organization">
-                                AHA · 미국심장협회
-                            </p>
-                        </div>
-
-                        <span class="period">
-                            2024.10.21 - 2026.10.21
-                        </span>
+                        <div><h3 class="company">KALS Provider</h3><p class="organization">대한심폐소생협회</p></div>
+                        <span class="period">2025.03.23 – 2027.03.23</span>
                     </div>
                 </article>
-
                 <article class="experience-item">
                     <div class="experience-info">
-                        <div>
-                            <h3 class="company">
-                                KALS
-                            </h3>
-
-                            <p class="organization">
-                                대한심폐소생협회
-                            </p>
-                        </div>
-
-                        <span class="period">
-                            2025.03.23 - 2027.03.23
-                        </span>
+                        <div><h3 class="company">TOEIC 635점</h3><p class="organization">한국TOEIC위원회</p></div>
+                        <span class="period">2025.01</span>
+                    </div>
+                </article>
+                <article class="experience-item">
+                    <div class="experience-info">
+                        <div><h3 class="company">2종 보통 운전면허</h3><p class="organization">경찰청(운전면허시험관리단)</p></div>
+                        <span class="period">2021.12</span>
                     </div>
                 </article>
             </section>
@@ -288,229 +258,106 @@
 
             <section id="projects">
                 <h2>Projects</h2>
-
-                <!-- 스트레스 지수 예측 프로젝트 -->
-                <article class="project-card">
-                    <div class="project-icon" aria-hidden="true">
-                        🧠
-                    </div>
-
+                <p>건강검진 데이터의 비교 기준을 정한 일부터 팀의 요구사항을 문서로 관리한 일까지, 프로젝트별로 제가 맡은 작업과 결과를 정리했습니다.</p>
+                <article class="project-card" id="project-smoking">
+                    <div class="project-icon" aria-hidden="true">🫁</div>
                     <div class="project-content">
-                        <p class="project-category">
-                            DACON AI 헬스케어 해커톤 · 3인 팀
-                        </p>
-
-                        <h3>
-                            개체 복원 기반 스트레스 지수 예측
-                        </h3>
-
-                        <p class="project-description">
-                            같은 사람의 두 기록을 복원하고 비모수 확률 모형을 설계해
-                            Public MAE 0.12264를 달성한 프로젝트입니다.
-                        </p>
-
+                        <p class="project-category">공개 건강검진 데이터 분석 · 팀장</p>
+                        <h3>흡연군과 비흡연군의 대사지표 비교</h3>
+                        <p class="project-description"><strong>내 역할</strong> · 비교 기준 정리, 데이터 분석, 팀 발표자료 구성</p>
+                        <p class="project-description"><strong>검증·결과</strong> · 여러 대사지표를 비교한 뒤 BMI 구간별로 중성지방을 다시 확인했습니다. 대부분의 구간에서 흡연군이 높았지만, 가장 높은 BMI 구간은 41명이라 반대 결과를 일반화하지 않았습니다.</p>
                         <div class="skills-container">
                             <span class="skill-tag">Python</span>
                             <span class="skill-tag">pandas</span>
-                            <span class="skill-tag">scikit-learn</span>
+                            <span class="skill-tag">Seaborn</span>
+                            <span class="skill-tag">구간별 비교</span>
+                        </div>
+                        <a class="project-link" href="smoking-project.html">분석 기준과 결과 보기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card" id="project-dango">
+                    <div class="project-icon" aria-hidden="true">🎯</div>
+                    <div class="project-content">
+                        <p class="project-category">헬스케어 웹 서비스 · 팀장</p>
+                        <h3>당고킬러 | 만성질환 생활습관 챌린지</h3>
+                        <p class="project-description"><strong>내 역할</strong> · 서비스 기획, 업무 배분, 요구사항·API 명세 관리, 코드 통합</p>
+                        <p class="project-description"><strong>검증·결과</strong> · 업무를 네 파트로 나누고 매일 진행 상황을 확인했습니다. 챌린지 점수와 건강 위험도는 별도로 표시하도록 기준을 정리했습니다. 임상 검증을 거친 서비스가 아닌 교육용 프로젝트입니다.</p>
+                        <div class="skills-container">
+                            <span class="skill-tag">요구사항</span>
+                            <span class="skill-tag">변경 사항 관리</span>
+                            <span class="skill-tag">팀 운영</span>
+                        </div>
+                        <a class="project-link" href="../PM/projects/dango.html">기획 결정과 협업 기록 보기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card" id="project-stress">
+                    <div class="project-icon" aria-hidden="true">🧠</div>
+                    <div class="project-content">
+                        <p class="project-category">DACON AI 헬스케어 해커톤 · 3인 팀</p>
+                        <h3>개체 복원 기반 스트레스 지수 예측</h3>
+                        <p class="project-description"><strong>내 역할</strong> · 데이터 분석, 가설 검정, 모델 실험, 재현 코드·발표자료 정리</p>
+                        <p class="project-description"><strong>검증·결과</strong> · 두 기록이 같은 개체에 속하는지 확인해 예측 단위를 다시 정의했습니다. 팀 최종 제출의 공개 리더보드 MAE는 0.12264였고, 정리한 코드로 제출 파일을 재현했습니다.</p>
+                        <div class="skills-container">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">pandas</span>
                             <span class="skill-tag">Record Linkage</span>
-                            <span class="skill-tag">비모수 추정</span>
+                            <span class="skill-tag">재현성</span>
                         </div>
-
-                        <a
-                            class="project-link"
-                            href="../stress-score-prediction.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            프로젝트 자세히 보기
-
-                            <i
-                                class="fa-solid fa-arrow-up-right-from-square"
-                                aria-hidden="true"
-                            ></i>
-                        </a>
+                        <a class="project-link" href="../stress-score-prediction.html">검증 과정과 재현 코드 보기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </article>
 
-                <!-- 첫 번째 프로젝트: 흡연 데이터 분석 -->
-                <article class="project-card">
-                    <div class="project-icon" aria-hidden="true">
-                        🫁
-                    </div>
-
+                <article class="project-card" id="project-infertility">
+                    <div class="project-icon" aria-hidden="true">🧬</div>
                     <div class="project-content">
-                        <p class="project-category">
-                            데이터 분석 프로젝트
-                        </p>
-
-                        <h3>
-                            흡연 여부 데이터 분석을 통한
-                            건강 인사이트 도출
-                        </h3>
-
-                        <p class="project-description">
-                            흡연 여부와 건강 지표 간의 관계를
-                            데이터로 분석한 프로젝트입니다.
-                        </p>
-
+                        <p class="project-category">DACON 경진대회 · 3인 팀</p>
+                        <h3>난임 시술 데이터로 임신 성공 여부 예측</h3>
+                        <p class="project-description"><strong>내 역할</strong> · 데이터 탐색, 결측 구조 분석, 모델링, 팀 발표자료 제작</p>
+                        <p class="project-description"><strong>검증·결과</strong> · 결측이 어떤 변수에서 함께 나타나는지 살피고 여러 모델을 교차검증으로 비교했습니다. 경진대회 데이터로 진행한 예측 과제로 임상 적용을 검증한 결과는 아닙니다.</p>
                         <div class="skills-container">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">pandas</span>
-                            <span class="skill-tag">데이터 분석</span>
-                            <span class="skill-tag">데이터 시각화</span>
-                        </div>
-
-                        <a
-                            class="project-link"
-                            href="smoking-project.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            프로젝트 자세히 보기
-
-                            <i
-                                class="fa-solid fa-arrow-up-right-from-square"
-                                aria-hidden="true"
-                            ></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 두 번째 프로젝트: 난임 환자 임신 성공 예측 -->
-                <article class="project-card">
-                    <div class="project-icon" aria-hidden="true">
-                        🧬
-                    </div>
-
-                    <div class="project-content">
-                        <p class="project-category">
-                            DACON 경진대회 · 팀 프로젝트
-                        </p>
-
-                        <h3>
-                            난임 환자 임신 성공 예측 AI
-                        </h3>
-
-                        <p class="project-description">
-                            난임 시술 데이터의 결측 구조와 주요 변수를
-                            분석하고, 머신러닝 앙상블 모델을 활용해
-                            임신 성공 여부를 예측한 프로젝트입니다.
-                        </p>
-
-                        <div class="skills-container">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">pandas</span>
-                            <span class="skill-tag">scikit-learn</span>
+                            <span class="skill-tag">결측 분석</span>
+                            <span class="skill-tag">교차검증</span>
                             <span class="skill-tag">LightGBM</span>
                             <span class="skill-tag">XGBoost</span>
                             <span class="skill-tag">CatBoost</span>
                         </div>
-
-                        <a
-                            class="project-link"
-                            href="infertility-project.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            프로젝트 자세히 보기
-
-                            <i
-                                class="fa-solid fa-arrow-up-right-from-square"
-                                aria-hidden="true"
-                            ></i>
-                        </a>
+                        <a class="project-link" href="infertility-project.html">데이터 탐색과 모델 검증 보기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </article>
 
-                <!-- 세 번째 프로젝트: CADICA 관상동맥 조영술 데이터 라벨링 -->
-                 <article class="project-card">
-                    <div class="project-icon" aria-hidden="true">
-                        🫀
-                    </div>
-
+                <article class="project-card" id="project-cadica">
+                    <div class="project-icon" aria-hidden="true">🫀</div>
                     <div class="project-content">
-                        <p class="project-category">
-                            의료영상 데이터 라벨링 · 개인 프로젝트
-                        </p>
-
-                        <h3>
-                            CADICA 관상동맥 조영술<br>
-                            데이터 라벨링 및 품질관리
-                        </h3>
-
-                        <p class="project-description">
-                            관상동맥 조영술 영상 100장을 CVAT로 라벨링하고,
-                            전문가 주석 기반 오류 분석과 20장 블라인드 재검수를
-                            수행한 프로젝트입니다.
-                        </p>
-
+                        <p class="project-category">의료영상 데이터 품질관리 · 개인 프로젝트</p>
+                        <h3>CADICA 관상동맥 조영술 라벨링</h3>
+                        <p class="project-description"><strong>내 역할</strong> · 공개 영상 라벨링, 기준 정리, 오류 유형 분류</p>
+                        <p class="project-description"><strong>검증·결과</strong> · 전문가 주석과 대조해 누락, 과검출, 위치 차이를 구분해 기록했습니다. 재검수 일치도는 진단 정확도가 아니라 같은 작업자가 기준을 일관되게 적용했는지 살펴본 값입니다.</p>
                         <div class="skills-container">
                             <span class="skill-tag">CVAT</span>
                             <span class="skill-tag">의료영상 라벨링</span>
-                            <span class="skill-tag">Bounding Box</span>
                             <span class="skill-tag">품질검수</span>
                         </div>
-
-                        <a
-                            class="project-link"
-                            href="cadica-labeling-project.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            프로젝트 자세히 보기
-
-                            <i
-                                class="fa-solid fa-arrow-up-right-from-square"
-                                aria-hidden="true"
-                            ></i>
-                        </a>
+                        <a class="project-link" href="cadica-labeling-project.html">라벨 기준과 검수 흐름 보기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </article>
 
-                <!-- 네 번째 프로젝트: 흉부 X-ray 폐렴 예측 웹 서비스 -->
-                <article class="project-card">
-                    <div class="project-icon" aria-hidden="true">
-                        🩻
-                    </div>
-
+                <article class="project-card" id="project-xray">
+                    <div class="project-icon" aria-hidden="true">🩻</div>
                     <div class="project-content">
-                        <p class="project-category">
-                            AI 헬스케어 웹 서비스 · 팀 프로젝트
-                        </p>
-
-                        <h3>
-                            흉부 X-ray 폐렴 예측 웹 서비스
-                        </h3>
-
-                        <p class="project-description">
-                            FastAPI와 Redis로 AI 추론 작업을 분리하고,
-                            SimpleCNN 예측 결과를 환자 진료기록과 연결해
-                            Docker 기반으로 AWS EC2에 배포했습니다.
-                        </p>
-
+                        <p class="project-category">AI 헬스케어 웹 서비스 · 팀 프로젝트</p>
+                        <h3>흉부 X-ray 폐렴 예측 웹 서비스</h3>
+                        <p class="project-description"><strong>내 역할</strong> · 모델 추론, Redis 작업 연동, 화면 결과 표시, AWS 환경 준비</p>
+                        <p class="project-description"><strong>검증·결과</strong> · 제공된 모델을 API와 화면에 연결하고, 예측 대기 시간 초과와 작업 오류를 처리했습니다. 의료 현장 진단에 사용하기 위한 검증은 하지 않은 교육용 시연입니다.</p>
                         <div class="skills-container">
                             <span class="skill-tag">FastAPI</span>
                             <span class="skill-tag">Redis</span>
                             <span class="skill-tag">PyTorch</span>
-                            <span class="skill-tag">MySQL</span>
                             <span class="skill-tag">Docker</span>
                             <span class="skill-tag">AWS EC2</span>
                         </div>
-
-                        <a
-                            class="project-link"
-                            href="../chest-xray-ai-healthcare.html"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            프로젝트 자세히 보기
-
-                            <i
-                                class="fa-solid fa-arrow-up-right-from-square"
-                                aria-hidden="true"
-                            ></i>
-                        </a>
+                        <a class="project-link" href="../chest-xray-ai-healthcare.html">담당 기능과 배포 검증 보기 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </article>
             </section>
