@@ -7,7 +7,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>흡연 여부 데이터 분석 — 배수빈</title>
+    <title>흡연군과 비흡연군의 대사지표 비교 | 배수빈</title>
 
     <meta
         name="description"
@@ -418,500 +418,73 @@
 <body>
     <nav class="topnav" aria-label="프로젝트 목차">
         <div class="wrap">
-            <a href="#overview">개요</a>
-            <a href="#data">데이터 및 전처리</a>
-            <a href="#analysis">분석 과정</a>
-            <a href="#results">가설 검증</a>
-            <a href="#insights">핵심 인사이트</a>
-            <a href="#limitations">한계 및 개선</a>
-            <a href="#learnings">배운 점</a>
+            <a href="#overview">맡은 일</a>
+            <a href="#analysis">비교 과정</a>
+            <a href="#results">결과</a>
+            <a href="#limitations">해석의 한계</a>
+            <a href="#data">분석 메모</a>
         </div>
     </nav>
 
     <header class="hero">
         <div class="wrap">
-            <div class="eyebrow">
-                HEALTHCARE DATA · TEAM PROJECT
-            </div>
-
-            <h1>건강검진 데이터로 비교한<br>흡연군과 비흡연군의 대사지표</h1>
-
-            <p class="lead">
-                국민건강보험공단 공개 건강검진 자료에서 흡연군과 비흡연군의 대사지표를 비교했습니다.
-                중성지방에서 차이가 두드러져 BMI 구간을 나눠 다시 비교하고, 표본이 작은 구간의 결과는 별도로 해석했습니다.
-            </p>
-
-            <p class="role">
-                담당: <b>팀장 · 데이터 분석 · 팀 발표자료 구성</b> ·
-                프로젝트 기간:
-                <b>2026.06.10 - 2026.06.12</b>
-            </p>
-
-            <div class="tag-row">
-                <span class="tag-pill">Python</span>
-                <span class="tag-pill">pandas</span>
-                <span class="tag-pill">NumPy</span>
-                <span class="tag-pill">Matplotlib</span>
-                <span class="tag-pill">Seaborn</span>
-                <span class="tag-pill">scikit-learn</span>
-            </div>
+            <p class="eyebrow">건강검진 데이터 분석 · 팀 프로젝트</p>
+            <h1>흡연군과 비흡연군의<br>대사지표 비교</h1>
+            <p class="lead">흡연군과 비흡연군은 건강검진 결과에서 어떤 지표가 가장 다를까요? 국민건강보험공단 공개 자료에서 여러 지표를 비교했고, 차이가 두드러진 중성지방은 체질량지수(BMI)가 비슷한 사람끼리 다시 살펴봤습니다.</p>
+            <p class="role"><b>배수빈 · 팀장</b><br>데이터 분석과 팀 발표자료 구성 · 2026.06.10~06.12</p>
         </div>
     </header>
-
-    <div class="wrap">
-        <div class="stat-grid">
-            <div class="stat-card"><div class="num">건강검진</div><div class="label">국민건강보험공단 공개 자료</div></div>
-            <div class="stat-card"><div class="num">중성지방</div><div class="label">차이가 두드러진 지표</div></div>
-            <div class="stat-card"><div class="num">BMI</div><div class="label">같은 구간 안에서 다시 비교</div></div>
-            <div class="stat-card"><div class="num">41명</div><div class="label">BMI 35 이상 구간의 표본</div></div>
-        </div>
-    </div>
 
     <main>
         <section id="overview">
             <div class="wrap">
-                <div class="sec-num">01</div>
-                <div class="sec-label">Overview</div>
-
-                <h2>프로젝트 개요</h2>
-
-                <p class="sec-desc">
-                    흡연 여부에 따라 어떤 대사지표에서 차이가 가장 뚜렷한지 살펴본 팀 프로젝트입니다. 팀장으로서 건강검진 자료를 직접 분석하고, 비교 기준과 결과를 그래프로 정리해 팀 발표자료에 담았습니다.
-                </p>
-
-                <div class="card">
-                    <h3>프로젝트 배경</h3>
-
-                    <p>
-                        흡연은 다양한 만성질환과 대사증후군의 주요
-                        위험요인으로 알려져 있습니다. 이번 프로젝트에서는
-                        흡연의 영향이 실제 건강검진 데이터에서 어떤
-                        생체 지표의 차이로 나타나는지 확인하고자 했습니다.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>문제 정의</h3>
-
-                    <p>
-                        전체 평균만 비교하면 두 집단의 체격 차이가 결과에 반영될 수 있습니다. BMI 구간을 나누고 키와 몸무게 범위를 제한한 뒤에도 어떤 지표의 차이가 남는지 확인했습니다.
-                    </p>
-                </div>
-
-                <div class="highlight-box">
-                    프로젝트의 핵심 질문은
-                    “흡연자와 비흡연자 간에 가장 뚜렷한 차이를 보이는
-                    대사 지표는 무엇인가?”였습니다.
-                </div>
-            </div>
-        </section>
-
-        <section id="data">
-            <div class="wrap">
-                <div class="sec-num">02</div>
-                <div class="sec-label">Data &amp; Preprocessing</div>
-
-                <h2>데이터 구성 및 전처리</h2>
-
-                <p class="sec-desc">
-                    기본 신체 정보와 임상검사 지표를 활용하고,
-                    중성지방과 혈당을 결합한 복합 대사 지표를 추가로
-                    생성했습니다.
-                </p>
-
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>분류</th>
-                                <th>주요 변수</th>
-                                <th>분석 목적</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <td>목표 변수</td>
-                                <td>label</td>
-                                <td>
-                                    흡연 여부<br>
-                                    0: 비흡연자 / 1: 흡연자
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>신체 지표</td>
-                                <td>
-                                    나이, 키, 몸무게, BMI
-                                </td>
-                                <td>
-                                    연령과 체격 및 비만도 확인
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>임상 지표</td>
-                                <td>
-                                    공복 혈당, 혈압, 헤모글로빈,
-                                    크레아티닌, 간 효소, 요 단백
-                                </td>
-                                <td>
-                                    혈관·혈당·간·신장 기능 확인
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>지질 지표</td>
-                                <td>
-                                    중성지방, 총콜레스테롤,
-                                    HDL, LDL
-                                </td>
-                                <td>
-                                    지질 대사와 이상지질혈증 확인
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>파생 변수</td>
-                                <td>
-                                    TG/HDL Ratio, TyG Index,
-                                    AIP, Remnant-C
-                                </td>
-                                <td>
-                                    인슐린 저항성 및 동맥경화성
-                                    위험도 분석
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="card">
-                    <h3>결측치 처리 기준</h3>
-
-                    <p>
-                        혈압은 극단치의 영향을 줄이기 위해 중앙값으로,
-                        시력은 정형화된 점수 특성을 고려해 최빈값으로
-                        대체했습니다. 공복 혈당은 전체 평균,
-                        중성지방은 연령에 따른 대사 차이를 반영하기 위해
-                        나이대별 평균으로 대체했습니다.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>파생 변수 생성</h3>
-
-                    <p>
-                        BMI와 나이를 분석 가능한 범주로 구분하고,
-                        중성지방·HDL·공복 혈당을 조합한 TG/HDL Ratio,
-                        TyG Index, AIP를 생성했습니다. 이를 통해 단일
-                        검사값만으로 파악하기 어려운 복합 대사 위험을
-                        함께 분석했습니다.
-                    </p>
-                </div>
+                <h2>제가 맡은 일</h2>
+                <p class="sec-desc">팀장을 맡아 총콜레스테롤, LDL 콜레스테롤, 중성지방 등 여러 지표를 비교했습니다. 어느 집단에서 수치가 더 높았는지만 적으면 비교 조건을 알기 어렵기 때문에, 어떤 집단을 비교했는지 그래프와 함께 팀 발표자료에 정리했습니다.</p>
             </div>
         </section>
 
         <section id="analysis">
             <div class="wrap">
-                <div class="sec-num">03</div>
-                <div class="sec-label">Analysis Process</div>
-
-                <h2>분석 과정</h2>
-
-                <p class="sec-desc">
-                    단순 집단 비교에서 시작해 BMI 구간 분석,
-                    체격 범위를 제한한 비교, 복합 대사 지표 분석 순서로
-                    분석을 심화했습니다.
-                </p>
-
-                <div class="timeline">
-                    <div class="step">
-                        <span class="n">STEP 1</span>
-
-                        흡연자와 비흡연자의 건강 지표 분포 및
-                        평균 차이 확인
-                    </div>
-
-                    <div class="step">
-                        <span class="n">STEP 2</span>
-
-                        BMI 구간별 분석을 통해 비만도의 영향 분리
-                    </div>
-
-                    <div class="step">
-                        <span class="n">STEP 3</span>
-
-                        키와 몸무게 범위를 제한해 다시 비교
-                    </div>
-
-                    <div class="step">
-                        <span class="n">STEP 4</span>
-
-                        복합 대사 지표를 생성해 대사 위험 분석
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3>
-                        BMI 구간별 중성지방 비교
-                    </h3>
-
-                    <p>
-                        정상 BMI 구간에서 비흡연자의 평균 중성지방은
-                        95.87, 흡연자는 124.20이었습니다. 비만 전 단계
-                        구간에서는 비흡연자 115.58, 흡연자 150.76으로
-                        나타났습니다. 대부분의 BMI 구간에서 흡연자
-                        집단의 중성지방이 통계적으로 유의하게
-                        높았습니다.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>
-                        성별 변수가 없는 자료에서 체격 범위를 제한한 비교
-                    </h3>
-
-                    <p>
-                        데이터에 성별 변수가 없었기 때문에 키
-                        165~175cm 및 몸무게 45~75kg 구간을 각각
-                        필터링해 비교했습니다. 키 범위를 제한하자 흡연·비흡연 집단의 신체 조건 차이가
-                        감소했고, 초기 유망 지표였던 헤모글로빈의
-                        영향력도 크게 줄었습니다.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>
-                        체격 범위를 좁힌 뒤에도 관찰된 중성지방 차이
-                    </h3>
-
-                    <p>
-                        체격 차이를 줄인 이후에도 중성지방은 흡연자
-                        집단에서 높은 값의 분포가 유지되었습니다.
-                        이에 따라 분석의 초점을 중성지방과 이를
-                        기반으로 한 복합 대사 지표로 좁혔습니다.
-                    </p>
-                </div>
+                <h2>왜 BMI를 나눠서 다시 봤나</h2>
+                <p class="sec-desc">전체 평균만 보면 흡연군과 비흡연군의 체격 차이까지 결과에 섞일 수 있습니다. 그래서 BMI 구간을 나누고 같은 구간 안에서 두 집단의 평균 중성지방을 비교했습니다.</p>
+                <p class="sec-desc">자료에 성별 정보가 없어 성별로 나눠 비교할 수는 없었습니다. 대신 키나 몸무게 범위를 각각 좁혀 다른 조건에서도 비슷한 차이가 보이는지 확인했습니다. 키 범위를 좁히자 처음에 눈에 띄던 헤모글로빈 차이는 줄었지만, 중성지방 차이는 남았습니다.</p>
             </div>
         </section>
 
         <section id="results">
             <div class="wrap">
-                <div class="sec-num">04</div>
-                <div class="sec-label">Hypothesis Test</div>
-
-                <h2>가설 검증 결과</h2>
-
-                <p class="sec-desc">
-                    분석 전에 설정한 세 가지 가설을 데이터 전처리,
-                    구간별 비교 및 통계 검정을 통해 검증했습니다.
-                </p>
-
+                <h2>같은 BMI 구간에서도 중성지방이 달랐습니다</h2>
+                <p class="sec-desc">정상 BMI와 비만 전 단계에서는 흡연군의 평균 중성지방이 더 높았습니다. 대부분의 BMI 구간에서 같은 방향의 차이가 보였습니다.</p>
                 <div class="table-wrap">
                     <table>
-                        <thead>
-                            <tr>
-                                <th>가설</th>
-                                <th>결과</th>
-                                <th>핵심 해석</th>
-                            </tr>
-                        </thead>
-
+                        <caption>두 BMI 구간의 평균 중성지방 수치</caption>
+                        <thead><tr><th scope="col">BMI 구간</th><th scope="col">비흡연군 평균</th><th scope="col">흡연군 평균</th></tr></thead>
                         <tbody>
-                            <tr>
-                                <td>
-                                    같은 BMI 구간에서도 흡연자의
-                                    중성지방이 더 높다
-                                </td>
-
-                                <td class="result-ok">
-                                    관찰됨
-                                </td>
-
-                                <td>
-                                    대부분의 BMI 구간에서 흡연군의
-                                    중성지방이 유의하게 높게 나타남
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    체격 범위를 제한하면 초기 헤모글로빈과 BMI 차이가 줄어드는가
-                                </td>
-
-                                <td class="result-ok">
-                                    관찰됨
-                                </td>
-
-                                <td>
-                                    키 보정 후 집단 간 관련성이
-                                    크게 감소함
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    흡연 여부는 중성지방 기반 복합
-                                    대사 지표와 관련이 있다
-                                </td>
-
-                                <td class="result-ok">
-                                    관찰됨
-                                </td>
-
-                                <td>
-                                    AIP, TG/HDL Ratio, TyG Index가
-                                    흡연군에서 고위험 방향으로 이동함
-                                </td>
-                            </tr>
+                            <tr><th scope="row">정상</th><td>95.87</td><td>124.20</td></tr>
+                            <tr><th scope="row">비만 전 단계</th><td>115.58</td><td>150.76</td></tr>
                         </tbody>
                     </table>
                 </div>
-
-                <div class="highlight-box">
-                    분석 결과, LDL이나 총콜레스테롤보다 중성지방 및
-                    중성지방을 활용한 복합 대사 지표에서 흡연자와
-                    비흡연자 간의 차이가 더 뚜렷하게 나타났습니다.
-                </div>
-            </div>
-        </section>
-
-        <section id="insights">
-            <div class="wrap">
-                <div class="sec-num">05</div>
-                <div class="sec-label">Key Insights</div>
-
-                <h2>최종 핵심 인사이트</h2>
-
-                <p class="sec-desc">
-                    체격을 보정한 이후 어떤 지표의 변화가 유지되는지
-                    비교해 흡연과 관련성이 높은 대사 지표를
-                    확인했습니다.
-                </p>
-
-                <div class="card">
-                    <h3>
-                        중성지방 중심 대사 지표의 변화
-                    </h3>
-
-                    <p>
-                        키 보정 전후의 변화율을 비교했을 때 LDL,
-                        총콜레스테롤, BMI는 흡연 여부에 따른 변화가
-                        상대적으로 작았습니다. 반면 중성지방,
-                        AIP, TG/HDL Ratio, Remnant-C는 더 높은
-                        변화율을 보였습니다.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>
-                        복합 지표로 확장한 분석
-                    </h3>
-
-                    <p>
-                        중성지방 하나만 비교하는 데 그치지 않고,
-                        지질 대사 불균형을 나타내는 AIP와 TG/HDL
-                        Ratio, 인슐린 저항성과 관련된 TyG Index를
-                        함께 분석했습니다. 세 지표 모두 흡연자
-                        집단에서 고위험 방향으로 분포가 이동하는
-                        패턴을 보였습니다.
-                    </p>
-                </div>
-
-                <div class="highlight-box">
-                    프로젝트의 결론은 흡연과 중성지방 중심 대사
-                    불균형 사이에 뚜렷한 연관성이 관찰되었다는
-                    것입니다. 다만 관찰 데이터 분석이므로 이를
-                    직접적인 인과관계로 단정하지 않았습니다.
-                </div>
+                <p class="sec-desc" id="insights">총콜레스테롤이나 LDL보다 중성지방과 이를 활용한 지표에서 두 집단의 차이가 더 뚜렷했습니다.</p>
             </div>
         </section>
 
         <section id="limitations">
             <div class="wrap">
-                <div class="sec-num">06</div>
-                <div class="sec-label">Limitations &amp; Improvements</div>
-
-                <h2>한계 및 개선 방향</h2>
-
-                <div class="card">
-                    <h3>예측 모델로 확장하지 못한 점</h3>
-
-                    <p>
-                        통계 검정과 파생 변수 분석을 통해 흡연 여부와
-                        대사 지표의 관련성을 확인했지만, 건강검진
-                        수치를 활용해 흡연 여부를 예측하는 분류 모델
-                        단계까지 확장하지 못했습니다.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>특정 BMI 구간의 작은 표본</h3>
-
-                    <p>
-                        BMI 35 이상 구간은 41명으로 표본이 작았습니다. 이 구간에서는 다른 구간과 달리 흡연군의 평균 중성지방이 더 낮았지만, 전체에 적용할 수 있는 결과로 해석하지 않았습니다. 성별과 일부 생활습관 정보가 없는 관찰 자료이므로 흡연이 이 차이의 원인이라고 결론 내릴 수 없습니다.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>외부 생활 습관 변수의 부재</h3>
-
-                    <p>
-                        음주 빈도, 식습관, 운동량처럼 중성지방에
-                        영향을 줄 수 있는 추가 변수가 없었습니다.
-                        따라서 흡연만의 순수한 인과 효과를 분리하는
-                        데 데이터 구조상의 한계가 있었습니다.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <h3>향후 개선 방향</h3>
-
-                    <p>
-                        Logistic Regression, Random Forest,
-                        XGBoost 등의 분류 모델을 적용해 생체 지표
-                        기반 흡연 확률 모델을 구축할 수 있습니다.
-                        또한 음주량, 운동 주기, 하루 흡연량 등의
-                        생활 습관 데이터를 결합해 복합 위험도를
-                        분석할 계획입니다.
-                    </p>
-                </div>
+                <h2>반대 결과가 나온 구간은 따로 봤습니다</h2>
+                <p class="sec-desc">BMI 35 이상에서는 오히려 흡연군의 평균 중성지방이 더 낮았습니다. 이 구간은 두 집단을 합쳐도 41명이라 다른 구간과 같은 무게로 해석하지 않았습니다.</p>
+                <p class="sec-desc" id="learnings">이 자료로 말할 수 있는 건 두 집단에서 차이가 관찰됐다는 것까지입니다. 성별, 음주, 식습관, 운동 정보가 없어서 흡연이 중성지방 차이의 원인이라고 결론 내릴 수는 없습니다.</p>
             </div>
         </section>
 
-        <section id="learnings">
+        <section id="data">
             <div class="wrap">
-                <div class="sec-num">07</div>
-                <div class="sec-label">Learnings</div>
-
-                <h2>프로젝트를 통해 배운 점</h2>
-
-                <ul class="learn-list">
-                    <li>
-                        모든 결측치를 같은 방식으로 채우지 않고,
-                        변수의 분포와 임상적 특성에 맞는 전처리
-                        방법을 선택해야 한다는 점을 배웠습니다.
-                    </li>
-
-                    <li>
-                        관찰된 차이가 흡연 자체의 영향인지, BMI나
-                        체격의 차이에서 발생한 것인지 교란 요인을
-                        확인하는 과정의 중요성을 체감했습니다.
-                    </li>
-
-                    <li>
-                        단일 검사 수치뿐만 아니라 도메인 지식을
-                        활용한 복합 파생 변수가 분석의 깊이를
-                        높여준다는 점을 확인했습니다.
-                    </li>
-
-                    <li>
-                        통계적으로 유의한 결과를 나열하는 것보다,
-                        분석 과정과 한계를 함께 설명하는 데이터
-                        스토리텔링이 중요하다는 점을 배웠습니다.
-                    </li>
-                </ul>
+                <h2>분석 메모</h2>
+                <details class="card">
+                    <summary>전처리 기준과 추가로 비교한 지표</summary>
+                    <p>결측값은 혈압의 경우 중앙값, 시력은 최빈값, 공복혈당은 전체 평균, 중성지방은 나이대별 평균으로 채웠습니다. 체격 범위를 좁힐 때는 키 165~175cm와 몸무게 45~75kg 조건을 각각 적용했습니다.</p>
+                    <p>중성지방 외에 TG/HDL 비율, TyG, AIP, Remnant-C도 비교했습니다. 분석과 그래프에는 Python, pandas, NumPy, Matplotlib, Seaborn을 사용했습니다.</p>
+                </details>
             </div>
         </section>
     </main>
@@ -937,7 +510,7 @@
             target="_blank"
             rel="noopener noreferrer"
         >
-            기존 프로젝트 자료 보기
+            프로젝트 자료 보기
         </a>
     </footer>
 </body>
